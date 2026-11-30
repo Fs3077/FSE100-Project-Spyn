@@ -33,15 +33,13 @@ candidate_count = 0
 triggered = {Color.RED: False, Color.GREEN: False, Color.BLUE: False, Color.YELLOW: False}      
 
 # Wall detection distance
-DISTANCE = 250
+DISTANCE = 400
 # All boolean variables to determine when the bot is in manual or autonomous mode
 wait_green = True
 to_pickup = False
 pick_up = False
 to_drop_off = False
 drop_off = False
-# Prevents the bot from repeatedly stopping at the same red stop sign
-red_latched = False
 # End the program when the bot is at dropoff
 done = False
 # Color detection 1, defines the threshold for R G and B.
@@ -60,10 +58,10 @@ def classify():
         return Color.YELLOW
     
 def lift_up():
-    lift_motor.run(400)
+    lift_motor.run(200)
 
 def lift_down():
-    lift_motor.run(-400)
+    lift_motor.run(-200)
 
 def lift_stop():
     lift_motor.stop()
@@ -96,13 +94,15 @@ def handle_color(c):
 # Distance detection
 def navigate_maze():
     distance = ultrasonic.distance()
-    if distance > DISTANCE:
+    if DISTANCE > distance:
         robot.drive(300, 0)
     else:
         wait(100)
         robot.turn(-90)
         robot.drive(300, 0)
     if touchSensor.pressed():
+        wait(100)
+        robot.drive(-100, 0)
         wait(100)
         robot.turn(-90)
 
