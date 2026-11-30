@@ -33,7 +33,7 @@ candidate_count = 0
 triggered = {Color.RED: False, Color.GREEN: False, Color.BLUE: False, Color.YELLOW: False}      
 
 # Wall detection distance
-DISTANCE = 400
+DISTANCE = 150
 # All boolean variables to determine when the bot is in manual or autonomous mode
 wait_green = True
 to_pickup = False
@@ -94,12 +94,12 @@ def handle_color(c):
 # Distance detection
 def navigate_maze():
     distance = ultrasonic.distance()
-    if DISTANCE > distance:
-        robot.drive(300, 0)
+    if distance > DISTANCE:
+        robot.drive(200, 0)
     else:
         wait(100)
         robot.turn(-90)
-        robot.drive(300, 0)
+        robot.drive(200, 0)
     if touchSensor.pressed():
         wait(100)
         robot.drive(-100, 0)
