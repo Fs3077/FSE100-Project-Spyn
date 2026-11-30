@@ -96,15 +96,15 @@ def handle_color(c):
 # Distance detection
 def navigate_maze():
     distance = ultrasonic.distance()
-    if DISTANCE > distance:
-        robot.drive(900, 0)
+    if distance > DISTANCE:
+        robot.drive(300, 0)
     else:
         wait(100)
         robot.turn(-90)
-        robot.drive(900, 0)
+        robot.drive(300, 0)
     if touchSensor.pressed():
         wait(100)
-        robot.turn(90)
+        robot.turn(-90)
 
 # Server setup, this was in the provided code rather than being custom.
 server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -184,19 +184,6 @@ try:
             wait_green = False
             to_pickup = True
             ev3.speaker.beep(frequency=1000, duration=500)
-
-        # RED STOP SIGNS
-        if (
-            (to_pickup or to_drop_off)
-            and seen == Color.RED
-            and candidate_count >= CONFIRM_COUNT
-            and not red_latched
-        ):
-            robot.stop()
-            wait(1000)
-            red_latched = True
-        if seen != Color.RED:
-            red_latched = False
 
         # BLUE PICKUP LOCATION
         if (
