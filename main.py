@@ -50,7 +50,7 @@ def classify():
 
     if r > 25 and r > g * 2 and r > b * 2:
         return Color.RED
-    if b > 20 and b > g * 1.4 and b > r * 2:
+    if b > 8 and b > g * 1.2 and b > r * 2:
         return Color.BLUE
     if g > 20 and g > b * 1.05 and g > r * 2:
         return Color.GREEN
