@@ -98,16 +98,16 @@ def navigate_maze():
         robot.drive(200, 0)
     else:
         wait(100)
-        robot.turn(-90)
-        wait(2500)
+        robot.turn(-140)
+        wait(1000)
         robot.drive(200, 0)
         wait(1500)
     if touchSensor.pressed():
         wait(100)
         robot.drive(-100, 0)
-        wait(500)
-        robot.turn(90)
-        wait(2500)
+        wait(2000)
+        robot.turn(140)
+        wait(1000)
 
 # Server setup, this was in the provided code rather than being custom.
 server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
