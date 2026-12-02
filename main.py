@@ -18,8 +18,8 @@ from pybricks.tools import wait
 # Setup EV3 brick and devices
 ev3 = EV3Brick()
 lift_motor = Motor(Port.A)
-left_motor = Motor(Port.C)
-right_motor = Motor(Port.B)
+left_motor = Motor(Port.B)
+right_motor = Motor(Port.C)
 ultrasonic = UltrasonicSensor(Port.S1)
 touchSensor = TouchSensor(Port.S3)
 colorSens = ColorSensor(Port.S2)
@@ -97,16 +97,16 @@ def navigate_maze():
     if DISTANCE > distance:
         robot.drive(200, 0)
     else:
-        wait(100)
-        robot.turn(-140)
+        wait(500)
+        robot.turn(-100)
         wait(1000)
         robot.drive(200, 0)
-        wait(2000)
+        wait(1500)
     if touchSensor.pressed():
         wait(100)
         robot.drive(-100, 0)
         wait(1000)
-        robot.turn(140)
+        robot.turn(100)
         wait(1000)
 
 # Server setup, this was in the provided code rather than being custom.
